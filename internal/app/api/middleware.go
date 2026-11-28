@@ -179,6 +179,7 @@ var supportPaths = map[string]bool{
 	"/api/core/tsin/datacenters":         true,
 	"/api/core/tsin/checklist":           true,
 	"/api/core/tsin/emergency":           true,
+	"/api/core/tsin/failover":            true,
 	"/api/panel/xray/testOutbound":       true,
 	"/api/panel/xray/testOutbounds":      true,
 	"/api/panel/xray/routeTest":          true,

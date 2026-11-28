@@ -145,6 +145,11 @@ func (c Controller) buildRuntimeConfigWithData(ctx context.Context, node NodeRow
 	if merged, err := c.outboundSubs.MergeActiveIntoConfig(ctx, raw); err == nil {
 		raw = merged
 	}
+	// While T.Sin is down here, its countries leave through the backup
+	// subscription; see xrayconfig.ApplyTSinFailover.
+	if backups, on := xrayconfig.LoadTSinFailover(ctx, c.repo.db, xrayconfig.NodeTargetID(node.ID)); on {
+		raw = xrayconfig.ApplyTSinFailover(raw, backups)
+	}
 	raw = xrayconfig.NormalizePayload(raw)
 	raw = mergeNodeVirtualTunnelConfig(raw, node.XrayConfig)
 	raw = xrayconfig.TranslateVirtualTunnelInboundsForRuntime(raw)

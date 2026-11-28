@@ -34,6 +34,11 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { fetch } from "service/http";
+import {
+	type TSinFailover,
+	TSinFailoverPanel,
+	tsinFailoverOn,
+} from "./TSinFailoverPanel";
 import { TSinLabSection } from "./TSinLabSection";
 import { TSinSetupChecklist } from "./TSinSetupChecklist";
 import { classifyTSinError, explainTSinProblem } from "./tsinProblems";
@@ -395,6 +400,7 @@ export const TSinDialog: FC<{
 	) => t(key, { defaultValue: fallback, ...options }) as string;
 
 	const [view, setView] = useState<TSinView | null>(null);
+	const [failover, setFailover] = useState<TSinFailover | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [token, setToken] = useState("");
@@ -532,6 +538,9 @@ export const TSinDialog: FC<{
 		try {
 			const data = await fetch<TSinView>("/core/tsin");
 			setView(data);
+			fetch<TSinFailover>("/core/tsin/failover")
+				.then(setFailover)
+				.catch(() => undefined);
 			setDc(data.dc);
 			setTarget(data.target || "master");
 			// The stored choice wins whenever there is one: falling back to XHTTP
@@ -2440,6 +2449,37 @@ export const TSinDialog: FC<{
 									</Text>
 								</TSinSection>
 							)}
+
+						{view?.applied && (
+							<TSinSection
+								title={tt(
+									"tsin.failover.title",
+									"🔁 Backup subscription (when T.Sin is down)",
+								)}
+								borderColor={
+									tsinFailoverOn(failover) ? "orange.400" : undefined
+								}
+								status={
+									<Badge
+										colorScheme={
+											tsinFailoverOn(failover)
+												? "orange"
+												: failover?.auto
+													? "green"
+													: "gray"
+										}
+									>
+										{tsinFailoverOn(failover)
+											? tt("tsin.failover.statusOn", "On backup")
+											: failover?.auto
+												? tt("tsin.failover.statusAuto", "Automatic")
+												: tt("tsin.failover.statusOff", "Off")}
+									</Badge>
+								}
+							>
+								<TSinFailoverPanel onChange={setFailover} />
+							</TSinSection>
+						)}
 
 						{view?.applied && (
 							<TSinSection

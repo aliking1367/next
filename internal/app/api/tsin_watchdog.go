@@ -77,12 +77,14 @@ func (s *Server) runTSinWatchdog(ctx context.Context) {
 	ticker := time.NewTicker(tsinWatchInterval)
 	defer ticker.Stop()
 	watch := &tsinWatch{tunnel: tsin.NewTunnel(), client: tsin.NewClient()}
+	failover := newTSinFailoverWatch()
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
 			s.checkTSinTunnel(ctx, watch)
+			s.checkTSinFailover(ctx, failover)
 		}
 	}
 }
