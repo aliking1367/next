@@ -1,9 +1,29 @@
 {
   "schema_version": 1,
   "project": "Next",
-  "latest": "dev-51c799c",
-  "updated_at": "2026-11-28T13:32:02Z",
+  "latest": "dev-8a8056f",
+  "updated_at": "2026-12-02T12:01:35Z",
   "builds": [
+    {
+      "tag": "dev-8a8056f",
+      "sha": "8a8056fb384644e414811c021ddcb81258badca5",
+      "branch": "master",
+      "workflow": "Binary Build",
+      "run_id": "46876210234",
+      "run_number": "275",
+      "created_at": "2026-12-02T12:01:35Z",
+      "release_tag": "dev-builds",
+      "assets": {
+        "windows-amd64": {
+          "name": "next-windows-amd64-dev-8a8056f.zip",
+          "url": "https://github.com/aliking1367/next/releases/download/dev-builds/next-windows-amd64-dev-8a8056f.zip"
+        },
+        "linux-amd64": {
+          "name": "next-linux-amd64-dev-8a8056f.tar.gz",
+          "url": "https://github.com/aliking1367/next/releases/download/dev-builds/next-linux-amd64-dev-8a8056f.tar.gz"
+        }
+      }
+    },
     {
       "tag": "dev-51c799c",
       "sha": "51c799cc6629877bf1fb576aa654b46da01d06dd",
@@ -981,26 +1001,6 @@
         "linux-amd64": {
           "name": "next-linux-amd64-dev-69ad793.tar.gz",
           "url": "https://github.com/aliking1367/next/releases/download/dev-builds/next-linux-amd64-dev-69ad793.tar.gz"
-        }
-      }
-    },
-    {
-      "tag": "dev-552fe25",
-      "sha": "552fe2522c8173a3ff8632dc8f91216d0cbe2b12",
-      "branch": "master",
-      "workflow": "Binary Build",
-      "run_id": "42006656500",
-      "run_number": "172",
-      "created_at": "2026-11-05T10:02:37Z",
-      "release_tag": "dev-builds",
-      "assets": {
-        "linux-amd64": {
-          "name": "next-linux-amd64-dev-552fe25.tar.gz",
-          "url": "https://github.com/aliking1367/next/releases/download/dev-builds/next-linux-amd64-dev-552fe25.tar.gz"
-        },
-        "windows-amd64": {
-          "name": "next-windows-amd64-dev-552fe25.zip",
-          "url": "https://github.com/aliking1367/next/releases/download/dev-builds/next-windows-amd64-dev-552fe25.zip"
         }
       }
     }
