@@ -221,6 +221,7 @@ func (s *Server) StartBackground(ctx context.Context) {
 		go s.runCDNDomainWatch(ctx)
 		go s.runOperatorRangesRefresher(ctx)
 		go s.runOutboundSubscriptionRefresher(ctx)
+		go s.runAdminLimitAlerts(ctx)
 	})
 }
 
